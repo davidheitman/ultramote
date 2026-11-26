@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 David Heitman
+# SPDX-License-Identifier: MPL-2.0
+
+if SHIELD_ULTRAMOTE_PROTO
+
+config ZMK_KEYBOARD_NAME
+	default "ultramote proto"
+
+endif

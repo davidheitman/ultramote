@@ -1,0 +1,53 @@
+/*
+ * SPDX-FileCopyrightText: 2026 David Heitman
+ * SPDX-License-Identifier: MPL-2.0
+ *
+ * ultramote stage 1 keymap
+ *
+ * Sixteen keys, chosen to exercise exactly the things PROTOTYPE.md needs to
+ * find out: letters, a modifier, a layer, mouse buttons, pointer motion, and
+ * BLE profile switching.
+ *
+ * VERIFY the pointing include path and binding names against current ZMK.
+ * Mouse support moved headers during development and the docs are the truth.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/pointing.h>
+
+#define BASE 0
+#define FN   1
+
+/ {
+	keymap {
+		compatible = "zmk,keymap";
+
+		base_layer {
+			bindings = <
+			/*  typing proof            mouse proof        */
+			    &kp A    &kp B    &kp C        &mkp LCLK
+			    &kp D    &kp E    &kp F        &mkp RCLK
+			    &kp G    &kp H    &kp I        &mmv MOVE_UP
+			    &mo FN   &kp LSHFT &kp SPACE   &mmv MOVE_DOWN
+			>;
+		};
+
+		/*
+		 * Everything here is testing something specific:
+		 *   F1/F2       the Fn + number row idea that replaces the i13's
+		 *               media legends on the real device
+		 *   BT_SEL      multi-host pairing, question 1
+		 *   BT_CLR      recovery when a pairing goes bad, which it will
+		 */
+		fn_layer {
+			bindings = <
+			    &kp F1       &kp F2       &kp F3       &bt BT_SEL 0
+			    &kp HOME     &kp END      &kp PG_UP    &bt BT_SEL 1
+			    &kp PG_DN    &kp DEL      &kp INS      &bt BT_CLR
+			    &trans       &trans       &trans       &kp C_MUTE
+			>;
+		};
+	};
+};

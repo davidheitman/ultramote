@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 David Heitman
+# SPDX-License-Identifier: MPL-2.0
+
+config SHIELD_ULTRAMOTE_PROTO
+	def_bool $(shields_list_contains,ultramote_proto)

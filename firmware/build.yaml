@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 David Heitman
+# SPDX-License-Identifier: MPL-2.0
+
+# Stage 1 only. The production board is added here once it exists.
+include:
+  - board: seeeduino_xiao_ble
+    shield: ultramote_proto

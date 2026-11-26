@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 David Heitman
+# SPDX-License-Identifier: MPL-2.0
+
+file_format: "1"
+id: ultramote_proto
+name: ultramote stage 1 prototype
+type: shield
+url: https://github.com/dheitman/ultramote
+requires: [seeeduino_xiao_ble]
+features:
+  - keys
+  - pointer
